@@ -325,7 +325,278 @@
   </main>
 
   <script>
-    const SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_SCRIPT';
+    const SCRIPT_URL = '<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin | Gestor de Catálogo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i class="fa-solid fa-cloud-arrow-up text-slate-950 text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Panel de Administración</h1>
+          <p class="text-xs text-slate-400">Sube fotos y videos a tu tienda pública</p>
+        </div>
+      </div>
+      <a href="tienda.html" target="_blank" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium transition flex items-center gap-2 border border-slate-700">
+        <i class="fa-solid fa-store text-emerald-400"></i> Ver Tienda
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <section class="lg:col-span-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl sticky top-24">
+        <h2 class="text-xl font-bold mb-1">Nuevo Producto</h2>
+        <p class="text-sm text-slate-400 mb-6">Se publicará automáticamente en la tienda.</p>
+
+        <form id="productForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-2">Foto o Video del producto *</label>
+            <div id="dropzone" class="relative border-2 border-dashed border-slate-700 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-950/50">
+              <input type="file" id="mediaInput" accept="image/*,video/*" class="hidden" required>
+              <div id="uploadPlaceholder">
+                <i class="fa-solid fa-photo-film text-3xl text-emerald-400 mb-2"></i>
+                <p class="text-sm font-medium text-slate-200">Toca para subir foto o video</p>
+                <p class="text-xs text-slate-500 mt-1">JPG, PNG, WEBP o MP4 (máx. 15 MB recomendado)</p>
+              </div>
+              <div id="previewContainer" class="hidden">
+                <img id="imgPreview" class="hidden max-h-56 mx-auto rounded-xl object-contain" />
+                <video id="vidPreview" class="hidden max-h-56 mx-auto rounded-xl" controls></video>
+                <button type="button" id="removeMedia" class="mt-3 text-xs text-rose-400 hover:text-rose-300 font-medium">
+                  <i class="fa-solid fa-trash-can"></i> Cambiar archivo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Nombre del producto *</label>
+            <input type="text" id="nombre" required placeholder="Ej: Menú Ejecutivo"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Precio en Soles (S/) *</label>
+              <input type="number" id="precio" step="0.10" min="0" required placeholder="0.00"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm font-semibold text-emerald-400">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Categoría</label>
+              <input type="text" id="categoria" placeholder="Ej: Comidas, Bebidas"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Descripción corta</label>
+            <textarea id="descripcion" rows="3" placeholder="Detalles, porciones, disponibilidad..."
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm resize-none"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Publicar en Tienda
+          </button>
+        </form>
+
+        <div id="statusMsg" class="hidden mt-4 p-3 rounded-xl text-sm font-medium text-center"></div>
+      </div>
+    </section>
+
+    <section class="lg:col-span-7">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="text-xl font-bold">Productos Publicados</h2>
+          <p class="text-sm text-slate-400" id="countLabel">Cargando...</p>
+        </div>
+        <button onclick="cargarProductos()" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-medium transition">
+          <i class="fa-solid fa-rotate-right mr-1"></i> Actualizar
+        </button>
+      </div>
+
+      <div id="productList" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxkDDufSSPBiA1IwGuRNf2hRsDVc4Iwf-KlLS3yhCh3_9TZdNW9iSBVll6cQWX4FoYQ/exec';
+
+    let selectedFileBase64 = '';
+    let selectedFileMime = '';
+    let selectedFileName = '';
+
+    const dropzone = document.getElementById('dropzone');
+    const mediaInput = document.getElementById('mediaInput');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const previewContainer = document.getElementById('previewContainer');
+    const imgPreview = document.getElementById('imgPreview');
+    const vidPreview = document.getElementById('vidPreview');
+    const removeMedia = document.getElementById('removeMedia');
+
+    dropzone.addEventListener('click', (e) => {
+      if (e.target.closest('#removeMedia')) return;
+      mediaInput.click();
+    });
+
+    mediaInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      selectedFileMime = file.type;
+      selectedFileName = file.name;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const result = evt.target.result;
+        selectedFileBase64 = result.split(',')[1];
+
+        uploadPlaceholder.classList.add('hidden');
+        previewContainer.classList.remove('hidden');
+
+        if (file.type.startsWith('video/')) {
+          imgPreview.classList.add('hidden');
+          vidPreview.classList.remove('hidden');
+          vidPreview.src = result;
+        } else {
+          vidPreview.classList.add('hidden');
+          imgPreview.classList.remove('hidden');
+          imgPreview.src = result;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeMedia.addEventListener('click', () => {
+      mediaInput.value = '';
+      selectedFileBase64 = '';
+      uploadPlaceholder.classList.remove('hidden');
+      previewContainer.classList.add('hidden');
+    });
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById('statusMsg');
+      el.className = `mt-4 p-3 rounded-xl text-sm font-medium text-center ${isError ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 5000);
+    }
+
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedFileBase64) {
+        showStatus('Por favor selecciona una foto o video.', true);
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Subiendo a Google Drive...';
+
+      const payload = {
+        action: 'create',
+        nombre: document.getElementById('nombre').value.trim(),
+        precio: parseFloat(document.getElementById('precio').value),
+        categoria: document.getElementById('categoria').value.trim() || 'General',
+        descripcion: document.getElementById('descripcion').value.trim(),
+        fileName: selectedFileName,
+        mimeType: selectedFileMime,
+        base64Data: selectedFileBase64
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.status === 'ok') {
+          showStatus('¡Producto publicado correctamente!');
+          document.getElementById('productForm').reset();
+          removeMedia.click();
+          cargarProductos();
+        } else {
+          showStatus('Error: ' + data.message, true);
+        }
+      } catch (err) {
+        showStatus('Error de conexión con Google Script.', true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar en Tienda';
+      }
+    });
+
+    async function cargarProductos() {
+      const list = document.getElementById('productList');
+      const countLabel = document.getElementById('countLabel');
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const json = await res.json();
+        const productos = json.data || [];
+        countLabel.textContent = `${productos.length} producto(s) activo(s)`;
+
+        if (productos.length === 0) {
+          list.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 border border-dashed border-slate-800 rounded-3xl text-slate-500">Aún no has subido productos.</div>`;
+          return;
+        }
+
+        list.innerHTML = productos.map(p => `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-44 bg-slate-950 relative overflow-hidden">
+              ${p.tipo === 'video'
+                ? `<iframe src="${p.url}" class="w-full h-full border-0" allow="autoplay"></iframe>`
+                : `<img src="${p.url}" alt="${p.nombre}" class="w-full h-full object-cover">`
+              }
+              <span class="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-slate-950/80 text-emerald-400 backdrop-blur-sm">
+                ${p.categoria}
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 class="font-bold text-sm truncate">${p.nombre}</h3>
+              <p class="text-emerald-400 font-extrabold text-base mt-1">S/ ${Number(p.precio).toFixed(2)}</p>
+              <button onclick="eliminarProducto('${p.id}')" class="mt-auto pt-3 text-xs text-rose-400 hover:text-rose-300 font-medium text-left flex items-center gap-1.5">
+                <i class="fa-solid fa-trash"></i> Eliminar
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        countLabel.textContent = 'Configura tu SCRIPT_URL para ver productos';
+      }
+    }
+
+    async function eliminarProducto(id) {
+      if (!confirm('¿Seguro que deseas eliminar este producto de la tienda?')) return;
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        cargarProductos();
+      } catch (err) {
+        alert('No se pudo eliminar.');
+      }
+    }
+
+    if (!SCRIPT_URL.includes('PEGA_AQUI')) cargarProductos();
+  </script>
+</body>
+</html>';
 
     let selectedFileBase64 = '';
     let selectedFileMime = '';
